@@ -1,0 +1,423 @@
+/* Estilos Globales para esta página */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    margin: 0;
+}
+
+.active-screen {
+    display: block !important;
+}
+
+.hidden-screen {
+    display: none !important;
+}
+
+/* Contenedor principal y Cabecera (similar al estilo de la app principal) */
+.container {
+    width: 100%;
+    max-width: 600px; 
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Contenedor principal y Cabecera (similar al estilo de la app principal) */
+.container {
+    width: 100%;
+    max-width: 600px; 
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.header {
+    background-color: #38c7b8; /* Verde/Turquesa */
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.back-icon {
+    font-size: 24px;
+    cursor: pointer;
+    position: absolute;
+    left: 20px;
+}
+
+/* ... (Estilos Globales y de Cabecera permanecen igual) ... */
+
+/* ------------------------------------- */
+/* ESTILOS DEL BOTÓN DE PÁNICO AJUSTADOS */
+/* ------------------------------------- */
+
+.panic-card {
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 400px;
+}
+
+.panic-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 50px;
+}
+
+.panic-button {
+    background-color: #f4f4f9; 
+    border: 3px solid #ddd; 
+    border-radius: 50%;
+    width: 250px;
+    height: 250px;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.panic-icon {
+    background-color: #e03957; /* Rojo principal */
+    border: 3px solid #e03957; 
+    border-radius: 50%;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; /* Asegura que los elementos SVG internos se posicionen correctamente */
+}
+
+.warning-svg {
+    width: 80%; 
+    height: 80%;
+    /* Mover el ícono ligeramente hacia arriba para centrarlo visualmente */
+    transform: translateY(-5px); 
+    position: absolute; /* Para que se superpongan dentro del .panic-icon */
+}
+
+/* El Triángulo */
+.warning-svg path {
+    fill: white; 
+}
+
+/* Las partes del signo de exclamación */
+.warning-svg rect {
+    fill: #E03957; /* 🚨 AJUSTE: El exclamación debe ser del color del fondo (rojo) para que parezca un "hueco" en el triángulo blanco */
+}
+
+.panic-message {
+    margin-top: 30px;
+    font-size: 1rem;
+    color: #777;
+}
+
+.activated-message {
+    color: #e03957;
+    font-weight: 700;
+}
+
+/* ------------------------------------- */
+/* ESTILOS DEL BOTÓN CANCELAR */
+/* ------------------------------------- */
+
+.btn-cancel {
+    /* Estilo del botón negro/gris */
+    background-color: black;
+    color: white;
+    border: none;
+    padding: 12px 60px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: background-color 0.2s;
+    text-transform: uppercase;
+}
+
+.btn-cancel:hover {
+    background-color: #333;
+}
+
+/* Clase de utilidad para ocultar/mostrar elementos */
+.hidden {
+    display: none !important;
+}
+
+/* Ajuste del SVG para el triángulo de advertencia */
+/* Aseguramos que el SVG se ve como el de la pantalla de confirmación */
+.warning-svg {
+    width: 80%;
+    height: 80%;
+    /* 🚨 AJUSTE DE COLOR: Hacemos el triángulo transparente para que el signo de exclamación se vea blanco */
+    /* Triángulo que se invierte al activarse */
+    fill: #E03957; 
+}
+/* Al activarse (clase .confirming), invertimos los colores para el ícono de advertencia */
+.panic-button.confirming .warning-svg path {
+    fill: white; /* El triángulo se vuelve blanco */
+}
+.panic-button.confirming .warning-svg rect {
+    fill: #e03957; /* El signo de exclamación se vuelve rojo (el color del círculo) */
+}
+
+/* ------------------------------------- */
+/* ESTILOS DE PANTALLA ALERTA ENVIADA (Final) */
+/* ------------------------------------- */
+
+.sent-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    padding: 20px;
+}
+
+.sent-message {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.btn-ver-mas {
+    background-color: black;
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.2s;
+}
+
+.btn-ver-mas:hover {
+    background-color: #333;
+}
+
+/* ------------------------------------- */
+/* ESTILOS DEL MENSAJE DEL TEMPORIZADOR (NUEVO) */
+/* ------------------------------------- */
+.timer-message {
+    font-size: 1.2rem; /* Más grande que el .panic-title anterior */
+    font-weight: 500;
+    color: #333;
+    margin-top: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* ------------------------------------- */
+/* ESTILOS DE LA PANTALLA DE DETALLE */
+/* ------------------------------------- */
+
+.details-intro-message {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #cc0000; /* Rojo para darle énfasis a la alarma */
+    background-color: #ffeaea;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+/* ------------------------------------- */
+/* ESTILOS DE BOTONES DE ACCIÓN DE PÁNICO */
+/* ------------------------------------- */
+
+.panic-action-buttons {
+    display: flex;
+    justify-content: space-between; /* Distribuye el espacio entre los botones */
+    align-items: center;
+    width: 100%;
+    margin-top: 20px; /* Espacio debajo de la última caja de estado */
+    gap: 8px; /* Pequeño espacio entre los botones */
+}
+
+.btn-action-panic {
+    flex: 1; /* Hace que todos los botones ocupen el mismo ancho */
+    border: none;
+    padding: 12px 5px; /* Ajuste vertical, menos horizontal */
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.2s, opacity 0.2s;
+    white-space: nowrap; /* Evita que el texto se rompa */
+}
+
+/* 1. Desactivar Botón (Estilo Primario - Negro) */
+.deactivate-btn {
+    background-color: #333; /* Gris oscuro o negro */
+    color: white;
+}
+
+.deactivate-btn:hover {
+    background-color: black;
+}
+
+/* 2. Botones Secundarios (1 Hora / Inter) - Estilo Claro/Contorno */
+.secondary-btn {
+    background-color: #f0f0f0; /* Fondo gris claro */
+    color: #333;
+    border: 1px solid #ccc;
+}
+
+.secondary-btn:hover {
+    background-color: #ddd;
+}
+
+/* ------------------------------------- */
+/* ESTILOS DEL MODAL DE PRIVACIDAD */
+/* ------------------------------------- */
+
+.privacy-box {
+    /* Reutiliza .review-box, pero ajusta el ancho */
+    max-width: 400px;
+}
+
+.privacy-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.privacy-question {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+
+/* ------------------------------------- */
+/* ESTILOS DEL MODAL DE PRIVACIDAD */
+/* ------------------------------------- */
+
+.review-box {
+    /* Reutiliza el estilo base, pero ajustamos el padding para el modal de privacidad */
+    background-color: #f7f7f7;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 30px; /* Incrementamos el padding para centrar mejor el texto */
+    text-align: center;
+    width: 90%;
+    max-width: 400px; /* Aseguramos un ancho razonable */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.privacy-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center; /* Centrar texto principal */
+}
+
+/* 🚨 REGLA FINAL PARA CENTRADO DE BOTONES 🚨 */
+.privacy-button-group {
+    display: flex;
+    justify-content: center; /* 🔑 CLAVE: Centra el grupo de botones */
+    gap: 30px; /* Espacio entre el botón Sí y el No */
+    width: 100%;
+    margin-top: 20px;
+}
+
+.privacy-button-group .btn {
+    /* Desactiva el estiramiento y define un tamaño uniforme */
+    width: 120px; 
+    flex-grow: 0; 
+    flex-shrink: 0;
+    
+    /* Mantiene el estilo negro/sólido deseado */
+    background-color: black;
+    color: white;
+    border: none;
+    padding: 10px 10px; 
+    font-size: 1rem;
+    font-weight: 600; 
+    border-radius: 6px; 
+    transition: background-color 0.2s;
+}
+
+.privacy-button-group .btn:hover {
+    background-color: #333;
+}
+
+
+/* ------------------------------------- */
+/* ESTILOS DE REVISIÓN REPORTE (PANTALLA 3) */
+/* ------------------------------------- */
+.review-card {
+    /* Estas tres reglas centran el contenido (la tarjeta blanca) en el medio del viewport */
+    display: flex; 
+    justify-content: center; /* Centrado horizontal */
+    align-items: center; /* Centrado vertical */
+    
+    min-height: 400px; 
+    padding: 20px;
+    /* Los estilos de .review-card que estaban duplicados deben eliminarse o consolidarse */
+}
+
+/* Y asegurémonos de que la tarjeta blanca interna tiene el margen adecuado */
+.review-box {
+    /* ... (resto de estilos de review-box) ... */
+    margin: auto; /* Aunque Flexbox hace el centrado, esto ayuda a la compatibilidad */
+}
+
+/* ------------------------------------- */
+/* ESTILOS DE AVISO DE CONECTIVIDAD (INTER) */
+/* ------------------------------------- */
+.inter-aviso-box {
+    background-color: #f7f7f7;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.inter-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #cc0000; /* Rojo para la palabra IMPORTANTE */
+    margin: 0 0 5px 0;
+}
+
+.inter-aviso-box p {
+    font-size: 0.9rem;
+    color: #333;
+    line-height: 1.4;
+    margin: 0;
+}
